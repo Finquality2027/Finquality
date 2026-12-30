@@ -1,5 +1,5 @@
 /* FinQuality - service worker: arranque sin conexión y avisos. */
-var V = 'fq-90baf49c23', API = "https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec";
+var V = 'fq-36a91b7034', API = "https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec";
 var SHELL = ['./', 'manifest.webmanifest', 'icons/logo.png', 'icons/logo-noche.png', 'icons/icon-192.png', 'icons/badge-96.png'];
 
 self.addEventListener('install', function (e) {
