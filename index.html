@@ -113,11 +113,10 @@ ol.pasos b{color:var(--ink)}
 @media (min-width:700px){.band{padding-top:44px}h1{font-size:32px}}
 /* Portada de ingreso: violeta de marca con el gráfico en alza del logo; el formulario va en una hoja aparte */
 .ent{background:#1E1547}
-.hero{position:relative;overflow:hidden;color:#fff;padding:calc(26px + var(--st)) 24px 108px;background:radial-gradient(120% 95% at 88% 100%,rgba(143,125,235,.50) 0%,rgba(143,125,235,0) 62%),linear-gradient(165deg,#3A2E8C 0%,#1E1547 64%)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(26px + var(--st)) 24px 118px;background:radial-gradient(120% 95% at 88% 100%,rgba(143,125,235,.50) 0%,rgba(143,125,235,0) 62%),linear-gradient(165deg,#3A2E8C 0%,#1E1547 64%)}
 .hero .hl{width:132px;height:66px;display:block;margin:0 0 24px -2px;position:relative;z-index:1}
-.hero .ht{font:700 35px/1.08 Poppins,Inter,sans-serif;letter-spacing:-.02em;position:relative;z-index:1}
+.hero .ht{font:700 27px/1.16 Poppins,Inter,sans-serif;letter-spacing:-.015em;position:relative;z-index:1;text-wrap:balance;max-width:21em}
 .hero .hr{width:54px;height:5px;border-radius:3px;background:var(--y5);margin-top:16px;position:relative;z-index:1}
-.hero .hp{display:none}
 .art{position:absolute;right:-14px;bottom:-4px;width:min(58%,270px);height:auto;z-index:0}
 .hero.go .art rect{transform-box:fill-box;transform-origin:50% 100%;animation:bu .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
 .hero.go .ln{stroke-dasharray:420;animation:dl 1s .6s ease-out both}
@@ -145,11 +144,8 @@ ol.pasos b{color:var(--ink)}
   .ent{flex-direction:row}
   .hero{flex:1.15;padding:52px 64px 52px}
   .hero .hl{width:172px;height:86px;margin-bottom:64px}
-  .hero .ht{font-size:58px}
+  .hero .ht{font-size:42px;line-height:1.14;max-width:15em}
   .hero .hr{width:72px;height:6px;margin-top:22px}
-  .hero .hp{display:block;list-style:none;padding:0;margin:30px 0 0;max-width:40ch;color:rgba(255,255,255,.84);font-size:17px;position:relative;z-index:1}
-  .hero .hp li{padding:7px 0 7px 28px;position:relative}
-  .hero .hp li:before{content:"";position:absolute;left:0;top:18px;width:14px;height:3px;border-radius:2px;background:var(--y5)}
   .art{width:min(62%,600px);right:-8px;bottom:0}
   .sheet{flex:1;margin:0;border-radius:0;justify-content:center;padding:52px 0;box-shadow:none}
   .sw{flex:0 0 auto;max-width:440px;padding:0 40px}
@@ -166,13 +162,8 @@ ol.pasos b{color:var(--ink)}
 <section class="v ent" id="v-login" hidden>
   <div class="hero" id="hero">
     <img class="hl" src="icons/logo-noche.png" alt="FinQuality" width="150" height="75">
-    <h1 class="ht">Tu cartera,<br>siempre a mano.</h1>
+    <h1 class="ht">El lugar donde tus finanzas personales y tus inversiones se ordenan, cuantifican y convergen.</h1>
     <div class="hr"></div>
-    <ul class="hp">
-      <li>Tu rendimiento en pesos y en dólares, comparado con el mercado.</li>
-      <li>Alertas, objetivos y tu planilla de ingresos y gastos.</li>
-      <li>Actualizado por el equipo de FinQuality.</li>
-    </ul>
     <svg class="art" viewBox="0 0 320 200" aria-hidden="true">
       <g fill="#B9AEE6">
         <rect style="--i:0" x="14" y="150" width="30" height="50" rx="5" opacity=".16"/>
