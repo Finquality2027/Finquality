@@ -368,13 +368,17 @@ function salir(){if(!dosToques('#s-sa','Tocá de nuevo para cerrar sesión.'))re
 
 /* ---------- Tablero ---------- */
 /* El tablero llama a google.script.run para guardar objetivos y planilla: acá se lo reemplaza por un pedido a la app. */
-var SHIM='<script>(function(){function mk(ok,ko){return new Proxy({},{get:function(_,p){if(p==="withSuccessHandler")return function(f){return mk(f,ko)};if(p==="withFailureHandler")return function(f){return mk(ok,f)};if(p==="withUserObject")return function(){return mk(ok,ko)};return function(){var a=[].slice.call(arguments);parent.fqRpc(String(p),a).then(function(r){ok&&ok(r)},function(e){ko&&ko(e)})}}})}window.google={script:{run:mk(null,null)}}})();<\/script>';
+var SHIM='<script>(function(){function mk(ok,ko){return new Proxy({},{get:function(_,p){if(p==="withSuccessHandler")return function(f){return mk(f,ko)};if(p==="withFailureHandler")return function(f){return mk(ok,f)};if(p==="withUserObject")return function(){return mk(ok,ko)};return function(){var a=[].slice.call(arguments);parent.fqRpc(String(p),a).then(function(r){ok&&ok(r)},function(e){ko&&ko(e)})}}})}window.google={script:{run:mk(null,null)}};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\\"#\\"]");if(!a||e.defaultPrevented)return;e.preventDefault();var d=document.getElementById(a.getAttribute("href").slice(1));if(d)d.scrollIntoView({behavior:"smooth"})})})();<\/script>';
 window.fqRpc=function(fn,args){if(!cur)return Promise.reject(new Error('sin tablero'));var c=cur;
   return api({app:'rpc',mail:c.mail,tk:tkDe(c.mail),k:String(args[0]||''),fn:fn,json:String(args[1]==null?'':args[1])}).then(function(r){if(!r||!r.ok)throw new Error(r&&r.err||'error');
     api({app:'tablero',mail:c.mail,tk:tkDe(c.mail),k:c.k}).then(function(t){if(t&&t.ok)DB.set(c.k,{html:t.html,t:Date.now()})}).catch(function(){});return r.res})};
 function espera(t,reint){$('#wait').hidden=false;$('#fr').hidden=true;$('#w-t').textContent=t;$('#bars').classList.toggle('on',!reint);$('#b-rein').hidden=!reint}
 function pintar(html){var sh=SHIM+'<script>window.FQ_LECTOR='+JSON.stringify(new URL('lector/',location.href).href).replace(/</g,'\\u003c')+'<\/script>',i=html.search(/<head[^>]*>/i),h;if(i<0)h=sh+html;else{var j=html.indexOf('>',i)+1;h=html.slice(0,j)+sh+html.slice(j)}
-  var u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'})),v=$('#fr'),f=document.createElement('iframe');f.id='fr';f.title='Tu tablero';f.src=u;v.parentNode.replaceChild(f,v);$('#wait').hidden=true;if(urlBlob)URL.revokeObjectURL(urlBlob);urlBlob=u}
+  /* El tablero va escrito dentro del marco (srcdoc), no como archivo temporal: en iPhone el temporal podía quedar en blanco. Si aun así no aparece nada, se escribe a mano. */
+  var v=$('#fr'),f=document.createElement('iframe');f.id='fr';f.title='Tu tablero';f.srcdoc=h;v.parentNode.replaceChild(f,v);$('#wait').hidden=true;
+  var lleno=function(){try{var d=f.contentDocument;return !!(d&&d.body&&d.body.children.length>1)}catch(e){return false}};
+  setTimeout(function(){if(!f.isConnected||lleno())return;try{var n=document.createElement('iframe');n.id='fr';n.title='Tu tablero';f.parentNode.replaceChild(n,f);f=n;var d=n.contentDocument;d.open();d.write(h);d.close()}catch(e){}
+    setTimeout(function(){if(f.isConnected&&!lleno())espera('No pudimos mostrar tu tablero en este celular. Escribinos por WhatsApp y lo revisamos.',true)},4000)},4000)}
 function abrir(g,push){cur=g;$('#t-ti').textContent=g.integral?'Tablero integral':g.titulo;ver('tab');espera('Abriendo tu tablero…');$('#prog').classList.add('on');
   if(push)history.pushState({v:'tab'},'');
   var visto=null;
@@ -386,7 +390,7 @@ function abrir(g,push){cur=g;$('#t-ti').textContent=g.integral?'Tablero integral
     if(visto!==null){toast(r&&r.err==='actualizando'?'Estamos actualizando tu tablero. Estás viendo la versión anterior.':'No pudimos actualizar el tablero. Estás viendo la última versión guardada.');return}
     espera(r&&r.err==='actualizando'?'Tu tablero se está actualizando. Probá en unos minutos.':r&&r.err==='acceso'?'Este tablero ya no está disponible para tu mail. Escribinos por WhatsApp y lo revisamos.':'No pudimos abrir tu tablero.',true)
   }).catch(function(){if(cur!==g)return;$('#prog').classList.remove('on');if(visto!==null)toast('Sin conexión: estás viendo la última versión guardada.');else espera('No pudimos conectarnos. Revisá tu internet y probá de nuevo.',true)})}
-function cerrarTab(){cur=null;var v=$('#fr'),f=document.createElement('iframe');f.id='fr';f.title='Tu tablero';f.hidden=true;v.parentNode.replaceChild(f,v);if(urlBlob){URL.revokeObjectURL(urlBlob);urlBlob=null}irHome()}
+function cerrarTab(){cur=null;var v=$('#fr'),f=document.createElement('iframe');f.id='fr';f.title='Tu tablero';f.hidden=true;v.parentNode.replaceChild(f,v);irHome()}
 $('#b-back').onclick=function(){if(history.state&&history.state.v==='tab')history.back();else cerrarTab()};
 $('#b-rel').onclick=function(){if(cur)abrir(cur,false)};
 $('#b-rein').onclick=function(){if(cur)abrir(cur,false)};
