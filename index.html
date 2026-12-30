@@ -111,42 +111,106 @@ ol.pasos b{color:var(--ink)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.prog.on i,.bars.on i{animation:none}.prog.on i{transform:none;width:100%}#toast{transition:none}}
 @media (min-width:700px){.band{padding-top:44px}h1{font-size:32px}}
+/* Portada de ingreso: violeta de marca con el gráfico en alza del logo; el formulario va en una hoja aparte */
+.ent{background:#1E1547}
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(26px + var(--st)) 24px 108px;background:radial-gradient(120% 95% at 88% 100%,rgba(143,125,235,.50) 0%,rgba(143,125,235,0) 62%),linear-gradient(165deg,#3A2E8C 0%,#1E1547 64%)}
+.hero .hl{width:132px;height:66px;display:block;margin:0 0 24px -2px;position:relative;z-index:1}
+.hero .ht{font:700 35px/1.08 Poppins,Inter,sans-serif;letter-spacing:-.02em;position:relative;z-index:1}
+.hero .hr{width:54px;height:5px;border-radius:3px;background:var(--y5);margin-top:16px;position:relative;z-index:1}
+.hero .hp{display:none}
+.art{position:absolute;right:-14px;bottom:-4px;width:min(58%,270px);height:auto;z-index:0}
+.hero.go .art rect{transform-box:fill-box;transform-origin:50% 100%;animation:bu .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+.hero.go .ln{stroke-dasharray:420;animation:dl 1s .6s ease-out both}
+.hero.go .ah{animation:fa .3s 1.45s both}
+@keyframes bu{from{transform:scaleY(0)}}
+@keyframes dl{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes fa{from{opacity:0}}
+.sheet{flex:1;background:var(--card);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;z-index:2;padding:30px 0 calc(22px + var(--sb));display:flex;flex-direction:column;box-shadow:0 -1px 0 rgba(255,255,255,.10)}
+.sw{width:100%;max-width:460px;margin:0 auto;padding:0 24px;flex:1;display:flex;flex-direction:column}
+.sheet h2{font-size:23px}
+.sp{color:var(--ink2);font-size:15px;margin:8px 0 22px}
+.sp b{color:var(--ink);font-weight:600;word-break:break-all}
+.legal2{margin-top:auto;padding-top:26px;color:var(--ink2);font-size:12.5px;line-height:1.5}
+.btn.y{background:var(--y5);color:#1E1547;font-weight:700}
+.sheet input.t{height:56px;border-radius:14px}
+.sheet input.t:focus{box-shadow:0 0 0 4px rgba(91,71,181,.16)}
+.codw{position:relative;height:62px}
+.codi{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;background:transparent;color:transparent;caret-color:transparent;font-size:16px;letter-spacing:1em;z-index:1;-webkit-appearance:none;appearance:none}
+.codi::selection{background:transparent}
+.cds{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:100%}
+.cds i{border:2px solid var(--line);border-radius:13px;display:grid;place-items:center;font:600 27px Poppins,Inter,sans-serif;font-style:normal;color:var(--ink);background:var(--card)}
+.cds i.on{border-color:var(--v5);box-shadow:0 0 0 4px rgba(91,71,181,.16)}
+.cds i.f{border-color:var(--v3)}
+@media (min-width:900px){
+  .ent{flex-direction:row}
+  .hero{flex:1.15;padding:52px 64px 52px}
+  .hero .hl{width:172px;height:86px;margin-bottom:64px}
+  .hero .ht{font-size:58px}
+  .hero .hr{width:72px;height:6px;margin-top:22px}
+  .hero .hp{display:block;list-style:none;padding:0;margin:30px 0 0;max-width:40ch;color:rgba(255,255,255,.84);font-size:17px;position:relative;z-index:1}
+  .hero .hp li{padding:7px 0 7px 28px;position:relative}
+  .hero .hp li:before{content:"";position:absolute;left:0;top:18px;width:14px;height:3px;border-radius:2px;background:var(--y5)}
+  .art{width:min(62%,600px);right:-8px;bottom:0}
+  .sheet{flex:1;margin:0;border-radius:0;justify-content:center;padding:52px 0;box-shadow:none}
+  .sw{flex:0 0 auto;max-width:440px;padding:0 40px}
+  .sheet h2{font-size:28px}
+  .legal2{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){.hero.go .art rect,.hero.go .ln,.hero.go .ah{animation:none}}
+
 </style>
 </head>
 <body>
 
 <!-- Ingreso: mail -->
-<section class="v" id="v-login" hidden>
-  <header class="band"><div class="w">
-    <img class="lg lgl" src="icons/logo.png" alt="FinQuality" width="150" height="75"><img class="lg lgd" src="icons/logo-noche.png" alt="FinQuality" width="150" height="75">
-    <h1 id="lg-h">Entrá a tu tablero</h1>
-    <p class="sub" id="lg-s">Para cuidar tus datos, te mandamos un código a tu mail.</p>
-  </div></header>
-  <div class="body"><div class="w">
+<section class="v ent" id="v-login" hidden>
+  <div class="hero" id="hero">
+    <img class="hl" src="icons/logo-noche.png" alt="FinQuality" width="150" height="75">
+    <h1 class="ht">Tu cartera,<br>siempre a mano.</h1>
+    <div class="hr"></div>
+    <ul class="hp">
+      <li>Tu rendimiento en pesos y en dólares, comparado con el mercado.</li>
+      <li>Alertas, objetivos y tu planilla de ingresos y gastos.</li>
+      <li>Actualizado por el equipo de FinQuality.</li>
+    </ul>
+    <svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+      <g fill="#B9AEE6">
+        <rect style="--i:0" x="14" y="150" width="30" height="50" rx="5" opacity=".16"/>
+        <rect style="--i:1" x="58" y="128" width="30" height="72" rx="5" opacity=".21"/>
+        <rect style="--i:2" x="102" y="138" width="30" height="62" rx="5" opacity=".26"/>
+        <rect style="--i:3" x="146" y="104" width="30" height="96" rx="5" opacity=".32"/>
+        <rect style="--i:4" x="190" y="84" width="30" height="116" rx="5" opacity=".38"/>
+        <rect style="--i:5" x="234" y="60" width="30" height="140" rx="5" opacity=".45"/>
+        <rect style="--i:6" x="278" y="30" width="30" height="170" rx="5" opacity=".54"/>
+      </g>
+      <polyline class="ln" points="29,132 73,110 117,120 161,86 205,66 249,42 294,10" fill="none" stroke="#FBC933" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="ah" points="271,10 294,10 294,33" fill="none" stroke="#FBC933" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="sheet"><div class="sw">
+    <h2 id="lg-h">Entrá a tu tablero</h2>
+    <p class="sp" id="lg-s">Para cuidar tus datos, te mandamos un código a tu mail.</p>
     <form id="f-mail" novalidate>
       <label class="l" for="mail">Tu mail</label>
       <input class="t" id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nombre@mail.com">
-      <button class="btn" id="b-env" type="submit">Enviarme el código</button>
+      <button class="btn y" id="b-env" type="submit">Enviarme el código</button>
       <p class="msg" id="m-mail" role="status"></p>
       <p class="hint">Usá el mail de tu cuenta en el broker o el que nos diste al sumarte a FinQuality.</p>
       <div class="lks"><button class="lk" type="button" id="b-canc" hidden>Volver a mis cuentas</button></div>
     </form>
+    <div class="legal2">Financial Quality S.A.<br>Agente Productor CNV N° 2663</div>
   </div></div>
-  <div class="w legal">Financial Quality S.A.<br>Agente Productor CNV N° 2663</div>
 </section>
 
 <!-- Ingreso: código -->
-<section class="v" id="v-code" hidden>
-  <header class="band"><div class="w">
-    <img class="lg lgl" src="icons/logo.png" alt="FinQuality" width="150" height="75"><img class="lg lgd" src="icons/logo-noche.png" alt="FinQuality" width="150" height="75">
-    <h1>Escribí tu código</h1>
-    <p class="sub">Si <b id="c-mail"></b> está registrado, en un minuto te llega un código de 6 números. Fijate también en spam.</p>
-  </div></header>
-  <div class="body"><div class="w">
+<section class="v ent" id="v-code" hidden>
+  <div class="hero" id="hero2"></div>
+  <div class="sheet"><div class="sw">
+    <h2>Escribí tu código</h2>
+    <p class="sp">Si <b id="c-mail"></b> está registrado, en un minuto te llega un código de 6 números. Fijate también en spam.</p>
     <form id="f-code" novalidate>
-      <label class="l" for="cod">Código</label>
-      <input class="t cod" id="cod" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="······">
-      <button class="btn" id="b-ent" type="submit">Entrar</button>
+      <div class="codw"><input class="codi" id="cod" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Código de 6 números"><div class="cds" id="cds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <button class="btn y" id="b-ent" type="submit">Entrar</button>
       <p class="msg" id="m-code" role="status"></p>
       <div class="lks">
         <button class="lk" type="button" id="b-otro">Mandarme otro código</button>
@@ -154,8 +218,8 @@ ol.pasos b{color:var(--ink)}
       </div>
       <p class="hint">¿No te llega? Escribinos por <a href="https://wa.me/5493364220784" target="_blank" rel="noopener">WhatsApp al 3364-220784</a> y lo revisamos.</p>
     </form>
+    <div class="legal2">Financial Quality S.A.<br>Agente Productor CNV N° 2663</div>
   </div></div>
-  <div class="w legal">Financial Quality S.A.<br>Agente Productor CNV N° 2663</div>
 </section>
 
 <!-- Inicio: cuentas -->
@@ -211,7 +275,7 @@ function guardarSes(){LS.set('fq_ses',S);DB.set('_ses',S)}
 function tkDe(mail){for(var i=0;i<S.ms.length;i++)if(S.ms[i].mail===mail)return S.ms[i].tk;return null}
 function api(o){return fetch(API,{method:'POST',body:JSON.stringify(o),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('red');return r.json()})}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},4200)}
-function ver(id){['login','code','home','tab'].forEach(function(v){$('#v-'+v).hidden=v!==id});$('#tc').setAttribute('content',id==='tab'?'#1E1547':(matchMedia('(prefers-color-scheme:dark)').matches?'#221B47':'#EFECFA'));if(id!=='tab')window.scrollTo(0,0)}
+function ver(id){['login','code','home','tab'].forEach(function(v){$('#v-'+v).hidden=v!==id});$('#tc').setAttribute('content',id==='tab'?'#1E1547':(id==='login'||id==='code')?'#3A2E8C':(matchMedia('(prefers-color-scheme:dark)').matches?'#221B47':'#EFECFA'));if(id!=='tab')window.scrollTo(0,0)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fecha(ms){if(!ms)return'';var d=new Date(ms);return('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -221,7 +285,7 @@ var iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='Ma
 function irLogin(sumar){paso.sumar=!!sumar;$('#lg-h').textContent=sumar?'Sumá otro mail':'Entrá a tu tablero';$('#lg-s').textContent=sumar?'Si tenés cuentas registradas con otro mail, verificalo y las ves todas juntas.':'Para cuidar tus datos, te mandamos un código a tu mail.';$('#b-canc').hidden=!sumar;$('#m-mail').textContent='';ver('login');if(!sumar&&!('ontouchstart' in window))$('#mail').focus()}
 function pedir(mail,dest){var b=$('#b-env'),m=dest||$('#m-mail');b.disabled=true;m.className='msg ok';m.textContent='Enviando…';
   return api({app:'codigo',mail:mail}).then(function(r){b.disabled=false;
-    if(r&&r.ok){paso.mail=mail;$('#c-mail').textContent=mail;$('#cod').value='';$('#m-code').className='msg ok';$('#m-code').textContent=dest?'Listo, te mandamos otro código.':'';if(!dest)m.textContent='';ver('code');$('#cod').focus();return}
+    if(r&&r.ok){paso.mail=mail;$('#c-mail').textContent=mail;$('#cod').value='';casillas();$('#m-code').className='msg ok';$('#m-code').textContent=dest?'Listo, te mandamos otro código.':'';if(!dest)m.textContent='';ver('code');$('#cod').focus();return}
     m.className='msg';m.textContent=r&&r.err==='espera'?'Pediste varios códigos seguidos. Esperá media hora y probá de nuevo.':r&&r.err==='mail'?'Revisá el mail: parece que le falta algo.':'No pudimos mandar el código. Probá de nuevo en un rato o escribinos por WhatsApp.'
   }).catch(function(){b.disabled=false;m.className='msg';m.textContent='No pudimos conectarnos. Revisá tu internet y probá de nuevo.'})}
 $('#f-mail').addEventListener('submit',function(e){e.preventDefault();var mail=$('#mail').value.trim().toLowerCase();
@@ -231,7 +295,9 @@ $('#f-mail').addEventListener('submit',function(e){e.preventDefault();var mail=$
 $('#b-canc').onclick=function(){irHome()};
 $('#b-otro').onclick=function(){pedir(paso.mail,$('#m-code'))};
 $('#b-camb').onclick=function(){irLogin(paso.sumar)};
-$('#cod').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);if(this.value.length===6)$('#b-ent').focus()});
+function casillas(){var v=$('#cod').value,f=document.activeElement===$('#cod');[].forEach.call($('#cds').children,function(c,i){c.textContent=v[i]||'';c.className=(f&&i===Math.min(v.length,5)?'on':'')+(v[i]?' f':'')})}
+$('#cod').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);casillas();if(this.value.length===6)$('#b-ent').focus()});
+['focus','blur','keyup','click'].forEach(function(e){$('#cod').addEventListener(e,casillas)});
 $('#f-code').addEventListener('submit',function(e){e.preventDefault();var c=$('#cod').value.replace(/\D/g,''),m=$('#m-code'),b=$('#b-ent');
   if(c.length!==6){m.className='msg';m.textContent='El código tiene 6 números.';return}
   b.disabled=true;m.className='msg ok';m.textContent='Verificando…';
@@ -321,6 +387,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data;if(d&&d.fq==='abrir'&&S.ms.length){kIni=d.k&&/^[0-9a-f]{32}$/.test(d.k)?d.k:null;cargar().then(function(){if(S.ms.length){if(!$('#v-tab').hidden){cur=null}irHome(true)}})}});
 
 /* ---------- Arranque ---------- */
+$('#hero2').innerHTML=$('#hero').innerHTML;$('#hero').classList.add('go');
 api({app:'ping'}).then(function(r){if(r&&r.ok&&r.pub&&r.pub!==VAPID&&/^[A-Za-z0-9_-]{80,100}$/.test(r.pub)){VAPID=r.pub;LS.set('fq_vapid',VAPID);if(!$('#v-home').hidden)pintarHome()}}).catch(function(){});
 if(S.ms.length){DB.set('_ses',S);irHome(true);cargar().then(function(){resuscribir()})}else irLogin(false);
 })();
