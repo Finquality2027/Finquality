@@ -1,5 +1,5 @@
 /* FinQuality - service worker: arranque sin conexión y avisos. */
-var V = 'fq-2edfc432df', API = "https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec";
+var V = 'fq-8a2d4850a0', API = "https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec";
 var SHELL = ['./', 'manifest.webmanifest', 'icons/logo.png', 'icons/logo-noche.png', 'icons/icon-192.png', 'icons/badge-96.png'];
 
 self.addEventListener('install', function (e) {
@@ -15,7 +15,16 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   var u = new URL(r.url);
   if (u.origin !== location.origin) return;
-  if (r.mode === 'navigate') {            // la página: primero la red (para tomar versiones nuevas), si no hay conexión la guardada
+  if (r.mode === 'navigate') {
+    var raiz = new URL('./', location.href).pathname;
+    if (u.pathname !== raiz && u.pathname !== raiz + 'index.html') {   // otra página del sitio (el lector de resúmenes): no pisa la portada guardada
+      e.respondWith(fetch(r).then(function (x) {
+        if (x.ok) { var cl = x.clone(); caches.open(V).then(function (c) { c.put(r, cl); }); }
+        return x;
+      }).catch(function () { return caches.match(r); }));
+      return;
+    }
+    // la app: primero la red (para tomar versiones nuevas), si no hay conexión la guardada
     e.respondWith(fetch(r).then(function (x) {
       if (x.ok) { var cp = x.clone(); caches.open(V).then(function (c) { c.put('./', cp); }); }
       return x;

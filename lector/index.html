@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Esta página no puede hacer ningún pedido de red: el archivo se lee y se queda en el dispositivo. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Cargar un resumen · FinQuality</title>
+<link rel="stylesheet" href="fonts.css?v=b323201fd0">
+<link rel="stylesheet" href="lector.css?v=b323201fd0">
+</head>
+<body>
+<header class="bar">
+  <h1 id="tit">Cargar un resumen</h1>
+  <button type="button" class="x" id="x" aria-label="Cerrar" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main id="m">
+  <section id="v-ini">
+    <h2>Tus gastos, directo desde el resumen</h2>
+    <p class="lead">Elegí el PDF de tu tarjeta o los movimientos de tu cuenta. Lo ordenamos por rubro y vos lo revisás antes de pasarlo a tu planilla.</p>
+
+    <div class="drop" id="drop">
+      <button type="button" class="pr" id="pick">Elegir PDF</button>
+      <span>Podés elegir varios a la vez</span>
+    </div>
+
+    <div class="priv">
+      <b>El archivo no sale de tu dispositivo</b>
+      <p>Se lee acá mismo, sin subirlo a ningún servidor. A tu planilla va solo el total de cada rubro, nunca el detalle de tus compras.</p>
+    </div>
+
+    <h3>Qué leemos hoy</h3>
+    <ul class="fmt">
+      <li><b>Santander</b><span>Resumen de tarjeta de crédito</span></li>
+      <li><b>Banco Provincia</b><span>Resumen de tarjeta y movimientos de cuenta</span></li>
+      <li><b>Otro banco</b><span>Lo leemos en forma general y te pedimos que revises los importes</span></li>
+    </ul>
+    <p class="nt">Bajá el PDF desde tu homebanking. Una foto o un PDF escaneado no se pueden leer.</p>
+  </section>
+
+  <section id="v-rev" hidden>
+    <div id="arch"></div>
+    <button type="button" class="lk" id="mas">Agregar otro archivo</button>
+    <div id="aj"></div>
+    <div id="rev"></div>
+  </section>
+
+  <section id="v-fin" hidden></section>
+</main>
+
+<footer class="pie" id="pie" hidden>
+  <div class="pie-t" id="pie-t" role="status"></div>
+  <button type="button" class="pr" id="ok">Pasar a mi planilla</button>
+</footer>
+
+<input type="file" id="f" accept="application/pdf,.pdf" multiple hidden>
+
+<script src="pdf.min.js?v=b323201fd0"></script>
+<script src="pdf.worker.min.js?v=b323201fd0"></script>
+<script src="texto.js?v=b323201fd0"></script>
+<script src="parsers.js?v=b323201fd0"></script>
+<script src="rubros.js?v=b323201fd0"></script>
+<script src="lector.js?v=b323201fd0"></script>
+</body>
+</html>

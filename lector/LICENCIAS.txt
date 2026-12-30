@@ -1,0 +1,1 @@
+pdf.min.js y pdf.worker.min.js: PDF.js 3.11.174, (c) Mozilla Foundation, licencia Apache 2.0. https://github.com/mozilla/pdf.js

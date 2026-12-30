@@ -273,7 +273,7 @@ ol.pasos b{color:var(--ink)}
 <script>
 (function(){
 'use strict';
-var API="https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec",VAPID="",WA='https://wa.me/5493364220784';   /* VAPID: clave pública de avisos; si no viene fija, se pide al servidor */
+var API="https://script.google.com/macros/s/AKfycbxWFsee3bWsDnZTezFyKX6ps5LJhza6J42_nziz2ZzfO-DHLjwco6lzrBpMvmLwgMrc/exec",VAPID="BEVwkFlyJmtv6BLrWmVHRN6kecp2TYW6NBVsiq3TXK9s0ivM_88Jug7bEgFlxAQosRfL5JnkEjk8TaxygnHXz-M",WA='https://wa.me/5493364220784';   /* VAPID: clave pública de avisos; si no viene fija, se pide al servidor */
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -373,7 +373,7 @@ window.fqRpc=function(fn,args){if(!cur)return Promise.reject(new Error('sin tabl
   return api({app:'rpc',mail:c.mail,tk:tkDe(c.mail),k:String(args[0]||''),fn:fn,json:String(args[1]==null?'':args[1])}).then(function(r){if(!r||!r.ok)throw new Error(r&&r.err||'error');
     api({app:'tablero',mail:c.mail,tk:tkDe(c.mail),k:c.k}).then(function(t){if(t&&t.ok)DB.set(c.k,{html:t.html,t:Date.now()})}).catch(function(){});return r.res})};
 function espera(t,reint){$('#wait').hidden=false;$('#fr').hidden=true;$('#w-t').textContent=t;$('#bars').classList.toggle('on',!reint);$('#b-rein').hidden=!reint}
-function pintar(html){var i=html.search(/<head[^>]*>/i),h;if(i<0)h=SHIM+html;else{var j=html.indexOf('>',i)+1;h=html.slice(0,j)+SHIM+html.slice(j)}
+function pintar(html){var sh=SHIM+'<script>window.FQ_LECTOR='+JSON.stringify(new URL('lector/',location.href).href).replace(/</g,'\\u003c')+'<\/script>',i=html.search(/<head[^>]*>/i),h;if(i<0)h=sh+html;else{var j=html.indexOf('>',i)+1;h=html.slice(0,j)+sh+html.slice(j)}
   var u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'})),v=$('#fr'),f=document.createElement('iframe');f.id='fr';f.title='Tu tablero';f.src=u;v.parentNode.replaceChild(f,v);$('#wait').hidden=true;if(urlBlob)URL.revokeObjectURL(urlBlob);urlBlob=u}
 function abrir(g,push){cur=g;$('#t-ti').textContent=g.integral?'Tablero integral':g.titulo;ver('tab');espera('Abriendo tu tablero…');$('#prog').classList.add('on');
   if(push)history.pushState({v:'tab'},'');
