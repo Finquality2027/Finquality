@@ -67,6 +67,8 @@ input.cod{font:600 30px Poppins,Inter,sans-serif;letter-spacing:.34em;text-align
 .msg.ok{color:var(--pos)}
 .lk{appearance:none;background:none;border:0;padding:12px 0;color:var(--v7);font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .lks{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px}
+textarea.ta{height:auto;min-height:104px;padding:12px 14px;resize:vertical;line-height:1.4;display:block}
+.op{display:flex;gap:12px;align-items:center;padding:11px 0;font-size:16px}.op input{width:20px;height:20px;accent-color:var(--v7);flex:none}
 
 /* Lista de cuentas: renglones con filete, como la grilla del tablero */
 .list{border-top:2px solid var(--v7);margin:0 0 30px}
@@ -230,6 +232,30 @@ ol.pasos b{color:var(--ink)}
   <div class="w legal">Financial Quality S.A.<br>Agente Productor CNV N° 2663</div>
 </section>
 
+<!-- Equipo: enviar un aviso -->
+<section class="v" id="v-aviso" hidden>
+  <header class="band"><div class="w">
+    <h1>Enviar un aviso</h1>
+    <p class="sub">Les llega como notificación a los clientes que activaron los avisos en la app.</p>
+  </div></header>
+  <div class="body"><div class="w">
+    <form id="f-av" novalidate>
+      <label class="l" for="av-t">Título</label>
+      <input class="t" id="av-t" type="text" maxlength="80" placeholder="Ya está tu informe de diciembre">
+      <label class="l" for="av-b" style="margin-top:18px">Texto</label>
+      <textarea class="t ta" id="av-b" maxlength="240" placeholder="Entrá a tu tablero para verlo."></textarea>
+      <div class="l" style="margin-top:18px">Para quién</div>
+      <label class="op"><input type="radio" name="av-a" value="yo" checked> Solo a mí, como prueba</label>
+      <label class="op"><input type="radio" name="av-a" value="cuentas"> A estas cuentas</label>
+      <input class="t" id="av-c" type="text" placeholder="Inviu 123456, Balanz 654321" hidden>
+      <label class="op"><input type="radio" name="av-a" value="todos"> A todos los que activaron avisos</label>
+      <button class="btn" id="av-env" type="submit">Enviar aviso</button>
+      <p class="msg" id="m-av" role="status"></p>
+      <div class="lks"><button class="lk" type="button" id="av-volver">Volver</button></div>
+    </form>
+  </div></div>
+</section>
+
 <!-- Tablero -->
 <section class="v" id="v-tab" hidden>
   <div class="bar">
@@ -269,7 +295,7 @@ function guardarSes(){LS.set('fq_ses',S);DB.set('_ses',S)}
 function tkDe(mail){for(var i=0;i<S.ms.length;i++)if(S.ms[i].mail===mail)return S.ms[i].tk;return null}
 function api(o){return fetch(API,{method:'POST',body:JSON.stringify(o),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('red');return r.json()})}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},4200)}
-function ver(id){['login','code','home','tab'].forEach(function(v){$('#v-'+v).hidden=v!==id});$('#tc').setAttribute('content',id==='tab'?'#1E1547':(id==='login'||id==='code')?'#3A2E8C':(matchMedia('(prefers-color-scheme:dark)').matches?'#221B47':'#EFECFA'));if(id!=='tab')window.scrollTo(0,0)}
+function ver(id){['login','code','home','tab','aviso'].forEach(function(v){$('#v-'+v).hidden=v!==id});$('#tc').setAttribute('content',id==='tab'?'#1E1547':(id==='login'||id==='code')?'#3A2E8C':(matchMedia('(prefers-color-scheme:dark)').matches?'#221B47':'#EFECFA'));if(id!=='tab')window.scrollTo(0,0)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fecha(ms){if(!ms)return'';var d=new Date(ms);return('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -296,7 +322,7 @@ $('#f-code').addEventListener('submit',function(e){e.preventDefault();var c=$('#
   if(c.length!==6){m.className='msg';m.textContent='El código tiene 6 números.';return}
   b.disabled=true;m.className='msg ok';m.textContent='Verificando…';
   api({app:'entrar',mail:paso.mail,code:c}).then(function(r){b.disabled=false;
-    if(r&&r.ok){S.ms=S.ms.filter(function(x){return x.mail!==paso.mail});S.ms.push({mail:paso.mail,tk:r.tk});guardarSes();fusionar(paso.mail,r.cuentas||[]);m.textContent='';$('#mail').value='';irHome(true);resuscribir();return}
+    if(r&&r.ok){S.ms=S.ms.filter(function(x){return x.mail!==paso.mail});S.ms.push({mail:paso.mail,tk:r.tk,eq:!!r.equipo});guardarSes();fusionar(paso.mail,r.cuentas||[]);m.textContent='';$('#mail').value='';irHome(true);resuscribir();return}
     m.className='msg';m.textContent=r&&r.err==='mal'?'Ese código no es correcto. Revisalo y probá de nuevo.':r&&r.err==='vencido'?'El código venció. Pedí otro.':'No pudimos verificar el código. Probá de nuevo.'
   }).catch(function(){b.disabled=false;m.className='msg';m.textContent='No pudimos conectarnos. Revisá tu internet y probá de nuevo.'})});
 
@@ -311,7 +337,9 @@ var CH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="curr
 function pintarHome(){var G=grupos(),L=$('#list');
   $('#h-h').textContent=G.length===1?'Tu tablero':'Tus cuentas';
   $('#h-s').innerHTML=S.ms.map(function(m){return '<b>'+esc(m.mail)+'</b>'}).join(' y ');
-  if(!G.length){L.innerHTML='<div class="empty"><h2>Todavía no hay un tablero para este mail</h2><p>Si tenés tu cuenta vinculada a FinQuality, escribinos por WhatsApp y lo revisamos. Si usás otro mail en tu broker, sumalo acá abajo.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener" style="text-decoration:none;margin-top:18px">Escribirnos por WhatsApp</a></div>'}
+  var EQ=S.ms.filter(function(m){return m.eq})[0];
+  if(!G.length&&EQ){$('#h-h').textContent='Equipo FinQuality';L.innerHTML=''}
+  else if(!G.length){L.innerHTML='<div class="empty"><h2>Todavía no hay un tablero para este mail</h2><p>Si tenés tu cuenta vinculada a FinQuality, escribinos por WhatsApp y lo revisamos. Si usás otro mail en tu broker, sumalo acá abajo.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener" style="text-decoration:none;margin-top:18px">Escribirnos por WhatsApp</a></div>'}
   else L.innerHTML=G.map(function(g,i){var sub=g.integral?esc(g.cuentas.join(' y ')):esc(g.cliente||'');var l2=g.sin?'Se está actualizando':(g.act?'Actualizado el '+fecha(g.act):'');
     return '<button class="row" data-i="'+i+'"><span><span class="a">'+esc(g.titulo)+(g.tipo==='cartera'?'<span class="tag">Cartera administrada</span>':'')+'</span><span class="b" style="display:block">'+sub+(sub&&l2?'<br>':'')+l2+'</span></span>'+CH+'</button>'}).join('');
   [].forEach.call(L.querySelectorAll('.row'),function(b){b.onclick=function(){abrir(G[+b.dataset.i],true)}});
@@ -320,15 +348,16 @@ function pintarHome(){var G=grupos(),L=$('#list');
   if(VAPID&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window){var on=LS.get('fq_push')&&Notification.permission==='granted';
     h+='<button class="row" id="s-av"><span><span class="a">Avisos</span><span class="b" style="display:block">'+(on?'Te avisamos cuando se actualiza tu tablero.':Notification.permission==='denied'?'Están bloqueados. Habilitalos desde los ajustes del celular.':'Recibí un aviso cuando se actualice tu tablero.')+'</span></span><span class="st">'+(on?'Activados':'')+'</span></button>'}
   if(!standalone&&(dip||iOS))h+='<button class="row" id="s-in"><span><span class="a">Instalar la app</span><span class="b" style="display:block">Queda con su ícono en tu pantalla de inicio'+(VAPID&&iOS?' y podés recibir avisos.':'.')+'</span></span>'+CH+'</button><div id="s-ios" hidden><ol class="pasos"><li>Abrí esta página en <b>Safari</b>.</li><li>Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elegí <b>Agregar a inicio</b> y confirmá.</li></ol></div>';
+  if(EQ)h+='<button class="row" id="s-eq"><span><span class="a">Enviar un aviso</span><span class="b" style="display:block">Mandá una notificación a los clientes.</span></span>'+CH+'</button>';
   h+='<button class="row" id="s-su"><span><span class="a">Sumar otro mail</span><span class="b" style="display:block">Para ver juntas las cuentas que tenés con otro mail.</span></span>'+CH+'</button>';
   h+='<button class="row" id="s-sa"><span><span class="a">Cerrar sesión</span><span class="b" style="display:block">Borra tus datos de este dispositivo.</span></span></button>';
   $('#set').innerHTML=h;
-  var e;if(e=$('#s-av'))e.onclick=avisos;if(e=$('#s-in'))e.onclick=instalar;$('#s-su').onclick=function(){irLogin(true)};$('#s-sa').onclick=salir}
+  var e;if(e=$('#s-eq'))e.onclick=function(){$('#m-av').textContent='';ver('aviso')};if(e=$('#s-av'))e.onclick=avisos;if(e=$('#s-in'))e.onclick=instalar;$('#s-su').onclick=function(){irLogin(true)};$('#s-sa').onclick=salir}
 function irHome(nuevo){pintarHome();ver('home');
   if(nuevo){var G=grupos();var d=kIni&&G.filter(function(g){return g.k===kIni||(g.integral&&CU.some(function(c){return c.k===kIni&&c.integral}))})[0];kIni=null;if(d)abrir(d,true);else if(G.length===1&&S.ms.length===1)abrir(G[0],true)}}
 function cargar(){ /* refresca la lista de cada mail verificado; si una sesión venció, se la quita */
   return Promise.all(S.ms.slice().map(function(m){return api({app:'cuentas',mail:m.mail,tk:m.tk}).then(function(r){
-    if(r&&r.ok){if(r.tk){m.tk=r.tk;guardarSes()}fusionar(m.mail,r.cuentas||[])}
+    if(r&&r.ok){if(r.tk)m.tk=r.tk;if(!!r.equipo!==!!m.eq||r.tk){m.eq=!!r.equipo;guardarSes()}fusionar(m.mail,r.cuentas||[])}
     else if(r&&r.err==='sesion'){S.ms=S.ms.filter(function(x){return x.mail!==m.mail});guardarSes();CU.forEach(function(c){if(c.mail===m.mail)DB.del(c.k)});CU=CU.filter(function(c){return c.mail!==m.mail});LS.set('fq_cu',CU)}
   }).catch(function(){})})).then(function(){if(!S.ms.length){cur=null;CU=[];LS.set('fq_ses',null);LS.set('fq_cu',null);LS.set('fq_push',null);DB.clear();irLogin(false);toast('Tu sesión venció. Entrá de nuevo con tu mail.');return}if(!$('#v-home').hidden)pintarHome()})}
 function dosToques(id,txt){var e=$(id);if(e.dataset.c)return true;e.dataset.c='1';var b=e.querySelector('.b'),o=b.textContent;b.textContent=txt;b.style.color='var(--neg)';setTimeout(function(){if(e.isConnected){delete e.dataset.c;b.textContent=o;b.style.color=''}},4500);return false}
@@ -362,6 +391,20 @@ $('#b-back').onclick=function(){if(history.state&&history.state.v==='tab')histor
 $('#b-rel').onclick=function(){if(cur)abrir(cur,false)};
 $('#b-rein').onclick=function(){if(cur)abrir(cur,false)};
 window.addEventListener('popstate',function(){if(!$('#v-tab').hidden)cerrarTab()});
+
+/* ---------- Equipo: enviar un aviso ---------- */
+[].forEach.call(document.querySelectorAll('input[name="av-a"]'),function(r){r.onchange=function(){$('#av-c').hidden=document.querySelector('input[name="av-a"]:checked').value!=='cuentas';$('#av-env').dataset.c='';$('#av-env').textContent='Enviar aviso'}});
+$('#av-volver').onclick=function(){irHome()};
+$('#f-av').addEventListener('submit',function(e){e.preventDefault();var EQ=S.ms.filter(function(m){return m.eq})[0],m=$('#m-av'),b=$('#av-env');if(!EQ)return;
+  var t=$('#av-t').value.trim(),x=$('#av-b').value.trim(),a=document.querySelector('input[name="av-a"]:checked').value;
+  if(t.length<3||x.length<3){m.className='msg';m.textContent='Escribí un título y un texto.';return}
+  if(a==='cuentas'){a=$('#av-c').value.trim();if(!a){m.className='msg';m.textContent='Escribí las cuentas, por ejemplo: Inviu 123456, Balanz 654321.';return}}
+  if(a==='todos'&&!b.dataset.c){b.dataset.c='1';b.textContent='Tocá de nuevo para enviar a todos';m.className='msg';m.textContent='Va a salir a todos los clientes con avisos activados.';return}
+  b.disabled=true;m.className='msg ok';m.textContent='Enviando…';
+  api({app:'avisar',mail:EQ.mail,tk:EQ.tk,t:t,b:x,a:a}).then(function(r){b.disabled=false;b.dataset.c='';b.textContent='Enviar aviso';
+    if(r&&r.ok){m.className='msg ok';m.textContent=r.dispositivos?('Enviado a '+r.enviados+' de '+r.dispositivos+' '+(r.dispositivos===1?'dispositivo':'dispositivos')+'.'):(a==='yo'?'No tenés avisos activados en ningún dispositivo. Activalos desde Inicio y probá de nuevo.':'Ninguno de esos clientes tiene avisos activados todavía.');return}
+    m.className='msg';m.textContent=r&&r.err==='cuenta'?('No encontramos estas cuentas: '+(r.sin||[]).join(', ')+'.'):r&&r.err==='espera'?'Ya se mandaron varios avisos hoy. Esperá unas horas.':r&&r.err==='sesion'?'Tu sesión venció. Volvé a entrar.':r&&r.err==='acceso'?'Este mail no puede enviar avisos.':'No se pudo enviar. Probá de nuevo.'
+  }).catch(function(){b.disabled=false;m.className='msg';m.textContent='No pudimos conectarnos. Revisá tu internet y probá de nuevo.'})});
 
 /* ---------- Avisos e instalación ---------- */
 function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
